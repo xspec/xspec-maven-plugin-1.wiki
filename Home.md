@@ -2,7 +2,7 @@ This plug-in allows you to run all your XSpec during test maven phase.
 
 To use this plugin, you have to declare it in your pom.xml, like this :
 
-`
+```
 <project 
   xmlns="http://maven.apache.org/POM/4.0.0" 
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -53,7 +53,7 @@ To use this plugin, you have to declare it in your pom.xml, like this :
     </plugins>
   </build>
 </project>
-`
+```
 
 Plugin is naturally bound to test phase, so executions section is not required.
 For explanations on Saxon options, have a look to [Saxon documentation](http://www.saxonica.com/documentation/index.html#!using-xsl/commandline). The available configuration properties are 
