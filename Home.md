@@ -73,4 +73,5 @@ For explanations on Saxon options, have a look to [Saxon documentation](http://w
  - val
  - warnings
  - xi
-Other cofniguration properties are not supported, mainly because it is not useful.
+
+Other configuration properties are not supported, mainly because they are not useful.
