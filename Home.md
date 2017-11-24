@@ -24,6 +24,7 @@ To use this plugin, you have to declare it in your pom.xml, like this :
         </dependencies>
         <configuration>
           <generateSurefireReport>true</generateSurefireReport>
+          <catalogFile>catalog.xml</catalogFile>
           <saxonOptions>
             <collectionFinderClass>top.marchand.xml.saxon.CollectionFinder</collectionFinderClass>
             <dtd>off</dtd>
