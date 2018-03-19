@@ -98,3 +98,80 @@ Defines if a surefire report must be generated
 ### junitAggregator
 
 Path to `io/xspec/maven/xspec-maven-plugin/junit-aggregator.xsl`. This parameter is only available for developement purposes, and should never be overriden.
+
+### junitReportDir
+
+The directory where JUnit final report will be created. xspec-maven-plugin produces on junit report file per XSpec file, in `reportDir` directory, and creates a merged report, in `junitReportDir`, named `TEST-xspec<suffix>.xml`. `suffix` depends on execution id.
+
+### junitReporter
+
+Path to `reporter/junit-report.xsl`. This parameter is only available for developement purposes, and should never be overriden.
+
+### keepGeneratedCatalog
+
+Defines if generated catalog should be kept or not. xspec-maven-plugin generates its own catalog to access its resources, and if `catalogFile` is defined, adds a `<next-catalog />` entry in this generated catalog. Only usefull to debug plugin.
+
+### reportDir
+
+The directory where report files will be created
+
+### saxonOptions
+
+The global Saxon options. See [https://github.com/cmarchand/saxonOptions-mvn-plug-utils/wiki](https://github.com/cmarchand/saxonOptions-mvn-plug-utils/wiki) for full documentation. It allows to configure Saxon as it'll be used by plugin to run XSpecs. The main option that might be configured is `xi`, to activate or not XInclude.
+
+    <configuration>
+      <saxonOptions>
+        <xi>on</xi>
+      </saxonOptions>
+    </configuration>
+
+### schIsoAbstractExpand
+
+Path to `schematron/iso-schematron/iso_abstract_expand.xsl`. This parameter is only available for developement purposes, and should never be overriden.
+
+### schIsoDsdlInclude
+
+Path to `schematron/iso-schematron/iso_dsdl_include.xsl`. This parameter is only available for developement purposes, and should never be overriden.
+
+### schIsoSvrlForXslt2
+
+Path to `schematron/iso-schematron/iso_svrl_for_xslt2.xsl`. This parameter is only available for developement purposes, and should never be overriden.
+
+### schSchut
+
+Path to `schematron/schut-to-xspec.xsl`. This parameter is only available for developement purposes, and should never be overriden.
+
+### skipTests
+
+Defines if XSpec unit tests should be run or skipped. It's a bad practise to set this option, and this NEVER be done.
+
+### surefireReportDir
+
+The directory where surefire report will be created
+
+### testDir
+
+Directory where XSpec files are search
+
+### testFailureIgnore
+
+Defines if a test failure should fail the build, or not. This option should NEVER be used.
+
+### xspecReporter
+
+Path to `reporter/format-xspec-report.xsl`. This parameter is only available for developement purposes, and should never be overriden.
+
+### xspecXQueryCompiler
+
+Path to `compiler/generate-query-tests.xsl`. This parameter is only available for developement purposes, and should never be overriden.
+
+### xspecXslCompiler
+
+Path to compiler/generate-xspec-tests.xsl XSpec implementation file. This parameter is only available for developement purposes, and should never be overriden.
+
+## Complete documentation
+
+To see complete documentation, juste type
+
+    mvn -DgroupId=io.xspec.maven -DartifactId=xspec-maven-plugin -Ddetail=true -Dgoal=run-xspec help:describe
+
