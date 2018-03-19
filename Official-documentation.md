@@ -173,5 +173,6 @@ Path to compiler/generate-xspec-tests.xsl XSpec implementation file. This parame
 
 To see complete documentation, juste type
 
-    mvn -DgroupId=io.xspec.maven -DartifactId=xspec-maven-plugin -Ddetail=true -Dgoal=run-xspec help:describe
+    mvn -DgroupId=io.xspec.maven -DartifactId=xspec-maven-plugin -Ddetail=true ↲
+        -Dgoal=run-xspec help:describe
 
