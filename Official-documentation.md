@@ -1,0 +1,69 @@
+# Introduction
+
+xspec-maven-plugin is a plugin that run all xspec unit tests at test phase, and produces reports. 
+
+It relies on [XSpec 1.0](http://github.com/xspec/xspec). 
+
+If one unit test fails, the plugin execution fails, and the build fails. 
+
+# Saxon implementation 
+
+You must define the [Saxon implementation](http://www.saxonica.com), as plugin do not embed any Saxon implementation. Just declare a dependency in plugin :
+
+    <plugin>
+      <groupId>io.xspec.maven</groupId>
+      <artifactId>xspec-maven-plugin</artifactId>
+      <dependencies>
+        <dependency>
+          <groupId>net.sf.saxon</groupId>
+          <artifactId>Saxon-HE</artifactId>
+          <version>9.8.0-5</version>
+        </dependency>
+      </dependencies>
+    </plugin>
+
+Saxon version must be at least 9.8.0-5. Saxon-PE or Saxon-EE can be used, but you'll have to deploy them to your local or enterprise repository, as they are not available in Maven Central. Don't forget to add a dependency to your Saxon license. The license file may be packaged in a .jar file and deployed to your local or enterprise repository.
+
+## Directory structure
+
+ - xspec-maven-plugin expects XSpec files in src/test/xspec/
+ - xspec-maven-plugin produces XSpec reports in target/xspec-reports/
+ - xspec-maven-plugin produces Junit reports in target/surefire-reports/
+
+## Maven standards
+
+xspec-maven-plugin respects Maven unit tests convention and supports `skipTests` system property. See [http://maven.apache.org/surefire/maven-surefire-plugin/test-mojo.html#skipTests](http://maven.apache.org/surefire/maven-surefire-plugin/test-mojo.html#skipTests).
+
+xspec-maven-plugin supports `testFailureIgnore` configuration parameter. See [http://maven.apache.org/surefire/maven-surefire-plugin/test-mojo.html#testFailureIgnore](http://maven.apache.org/surefire/maven-surefire-plugin/test-mojo.html#testFailureIgnore) 
+
+## XPath extension functions 
+
+Saxon allows to create [XPath extension functions in Java](https://www.saxonica.com/documentation/index.html#!extensibility/functions). [gaulois-pipe](https://github.com/cmarchand/gaulois-pipe) has defined a common way to automatically install extension functions in Saxon. xspec-maven-plugin supports the same mecanism. It looks in classpath for `META-INF/services/top.marchand.xml.gaulois.xml` resources. Each file declares extension functions in this format :
+
+    <gaulois-services>
+      <saxon>
+        <extensions>
+          <function>top.marchand.xml.extfunctions.basex.BaseXQuery</function>
+        </extensions<
+      </saxon>
+    </gaulois-services>
+
+At least two function libraries are available in xspec-maven-plugin :
+
+ - https://github.com/cmarchand/xpath-basex-ext/
+ - https://github.com/AxelCourt/saxon-marklogic-ext
+
+If you want want to add your own extension functions to XSpec engine, create a maven project with function implementation, a service file, and add it as a dependency to xspec-maven-plugin delaration :
+
+    <plugin>
+      <groupId>io.xspec.maven</groupId>
+      <artifactId>xspec-maven-plugin</artifactId>
+      <dependencies>
+        <dependency>
+          <groupId>your.enterprise.groupId</groupId>
+          <artifactId>XPath-extension-functions</artifactId>
+        </dependency>
+      </dependencies>
+    </plugin>
+
+All extension functions found will create a log in console when installed in Saxon.
