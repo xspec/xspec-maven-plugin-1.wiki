@@ -83,11 +83,11 @@ Path to `org/mricaud/xml-utilities/get-xml-file-static-dependency-tree.xsl`. Thi
 Patterns fo files to exclude.  
 Each found file that ends with an excluded value will be skipped.
 
-   <configuration>
-     <excludes> 
-       <exclude>-TI.xspec</exclude>
-     </excludes>
-   </configuration>
+    <configuration>
+      <excludes> 
+        <exclude>-TI.xspec</exclude>
+      </excludes>
+    </configuration>
 
 Each file that ends with `-TI.xspec` will be skipped.
 
