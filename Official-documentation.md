@@ -53,7 +53,7 @@ At least two function libraries are available in xspec-maven-plugin :
  - https://github.com/cmarchand/xpath-basex-ext/
  - https://github.com/AxelCourt/saxon-marklogic-ext
 
-If you want want to add your own extension functions to XSpec engine, create a maven project with function implementation, a service file, and add it as a dependency to xspec-maven-plugin delaration :
+If you want want to add your own extension functions to XSpec engine, create a maven project with function implementation, a service file, and add it as a dependency to xspec-maven-plugin declaration :
 
     <plugin>
       <groupId>io.xspec.maven</groupId>
@@ -67,3 +67,34 @@ If you want want to add your own extension functions to XSpec engine, create a m
     </plugin>
 
 All extension functions found will create a log in console when installed in Saxon.
+
+## Parameters
+
+### catalogFile
+
+The catalog file to use. It must conform to [OASIS catalog specification](https://www.oasis-open.org/committees/entity/spec-2001-08-06.html). If defined, this catalog must be provided, or generated before xspec-maven-plugin execution. It can be an absolute or relative path. All relative pathes are relative to `${project.basedir}`.
+
+### dependencyScanner
+
+Path to `org/mricaud/xml-utilities/get-xml-file-static-dependency-tree.xsl`. This parameter is only available for developement purposes, and should never be overriden.
+
+### excludes
+
+Patterns fo files to exclude.  
+Each found file that ends with an excluded value will be skipped.
+
+   <configuration>
+     <excludes> 
+       <exclude>-TI.xspec</exclude>
+     </excludes>
+   </configuration>
+
+Each file that ends with `-TI.xspec` will be skipped.
+
+### generateSurefireReport
+
+Defines if a surefire report must be generated
+
+### junitAggregator
+
+Path to `io/xspec/maven/xspec-maven-plugin/junit-aggregator.xsl`. This parameter is only available for developement purposes, and should never be overriden.
