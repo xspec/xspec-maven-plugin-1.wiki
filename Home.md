@@ -14,16 +14,15 @@ To use this plugin, you have to declare it in your pom.xml, like this :
       <plugin>
         <groupId>io.xspec.maven</groupId>
         <artifactId>xspec-maven-plugin</artifactId>
-        <version>1.5.2</version>
+        <version>2.0.0</version>
         <dependencies>
           <dependency>
             <groupId>net.sf.saxon</groupId>
             <artifactId>Saxon-HE</artifactId>
-            <version>9.7.0-20</version>
+            <version>9.9.1-7</version>
           </dependency>
         </dependencies>
         <configuration>
-          <generateSurefireReport>true</generateSurefireReport>
           <catalogFile>catalog.xml</catalogFile>
           <saxonOptions>
             <collectionFinderClass>top.marchand.xml.saxon.CollectionFinder</collectionFinderClass>
@@ -41,6 +40,7 @@ To use this plugin, you have to declare it in your pom.xml, like this :
             <warnings>silent</warnings>
             <xi>on</xi>
           </saxonOptions>
+        <folding>true</folding>
         </configuration>
         <executions>
           <execution>
