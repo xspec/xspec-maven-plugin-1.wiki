@@ -2,7 +2,7 @@
 
 xspec-maven-plugin is a plugin that run all xspec unit tests at test phase, and produces reports. 
 
-It relies on [XSpec 1.0](http://github.com/xspec/xspec). 
+It relies on [XSpec 1.5.0](http://github.com/xspec/xspec). 
 
 If one unit test fails, the plugin execution fails, and the build fails. 
 
@@ -17,12 +17,12 @@ You must define the [Saxon implementation](http://www.saxonica.com), as plugin d
         <dependency>
           <groupId>net.sf.saxon</groupId>
           <artifactId>Saxon-HE</artifactId>
-          <version>9.8.0-5</version>
+          <version>9.9.1-7</version>
         </dependency>
       </dependencies>
     </plugin>
 
-Saxon version must be at least 9.8.0-5. Saxon-PE or Saxon-EE can be used, but you'll have to deploy them to your local or enterprise repository, as they are not available in Maven Central. Don't forget to add a dependency to your Saxon license. The license file may be packaged in a .jar file and deployed to your local or enterprise repository.
+Saxon version must be at least 9.8.0-5 ; 9.9 is supported. Saxon-PE or Saxon-EE can be used, but you'll have to deploy them to your local or enterprise repository, as they are not available in Maven Central. Don't forget to add a dependency to your Saxon license. The license file may be packaged in a .jar file and deployed to your local or enterprise repository.
 
 ## Directory structure
 
@@ -50,8 +50,8 @@ Saxon allows to create [XPath extension functions in Java](https://www.saxonica.
 
 At least two function libraries are available in xspec-maven-plugin :
 
- - https://github.com/cmarchand/xpath-basex-ext/
- - https://github.com/AxelCourt/saxon-marklogic-ext
+ - [BaseX extension function](https://github.com/cmarchand/xpath-basex-ext/)
+ - [Marklogic extension functions](https://github.com/AxelCourt/saxon-marklogic-ext)
 
 If you want want to add your own extension functions to XSpec engine, create a maven project with function implementation, a service file, and add it as a dependency to xspec-maven-plugin declaration :
 
@@ -74,10 +74,6 @@ All extension functions found will create a log in console when installed in Sax
 
 The catalog file to use. It must conform to [OASIS catalog specification](https://www.oasis-open.org/committees/entity/spec-2001-08-06.html). If defined, this catalog must be provided, or generated before xspec-maven-plugin execution. It can be an absolute or relative path. All relative pathes are relative to `${project.basedir}`.
 
-### dependencyScanner
-
-Path to `org/mricaud/xml-utilities/get-xml-file-static-dependency-tree.xsl`. This parameter is only available for developement purposes, and should never be overriden.
-
 ### excludes
 
 Patterns fo files to exclude.  
@@ -90,22 +86,6 @@ Each found file that ends with an excluded value will be skipped.
     </configuration>
 
 Each file that ends with `-TI.xspec` will be skipped.
-
-### generateSurefireReport
-
-Defines if a surefire report must be generated
-
-### junitAggregator
-
-Path to `io/xspec/maven/xspec-maven-plugin/junit-aggregator.xsl`. This parameter is only available for developement purposes, and should never be overriden.
-
-### junitReportDir
-
-The directory where JUnit final report will be created. xspec-maven-plugin produces on junit report file per XSpec file, in `reportDir` directory, and creates a merged report, in `junitReportDir`, named `TEST-xspec<suffix>.xml`. `suffix` depends on execution id.
-
-### junitReporter
-
-Path to `reporter/junit-report.xsl`. This parameter is only available for developement purposes, and should never be overriden.
 
 ### keepGeneratedCatalog
 
@@ -125,22 +105,6 @@ The global Saxon options. See [https://github.com/cmarchand/saxonOptions-mvn-plu
       </saxonOptions>
     </configuration>
 
-### schIsoAbstractExpand
-
-Path to `schematron/iso-schematron/iso_abstract_expand.xsl`. This parameter is only available for developement purposes, and should never be overriden.
-
-### schIsoDsdlInclude
-
-Path to `schematron/iso-schematron/iso_dsdl_include.xsl`. This parameter is only available for developement purposes, and should never be overriden.
-
-### schIsoSvrlForXslt2
-
-Path to `schematron/iso-schematron/iso_svrl_for_xslt2.xsl`. This parameter is only available for developement purposes, and should never be overriden.
-
-### schSchut
-
-Path to `schematron/schut-to-xspec.xsl`. This parameter is only available for developement purposes, and should never be overriden.
-
 ### skipTests
 
 Defines if XSpec unit tests should be run or skipped. It's a bad practise to set this option, and this NEVER be done.
@@ -157,17 +121,13 @@ Directory where XSpec files are search
 
 Defines if a test failure should fail the build, or not. This option should NEVER be used.
 
-### xspecReporter
+### folding
 
-Path to `reporter/format-xspec-report.xsl`. This parameter is only available for developement purposes, and should never be overriden.
+Boolean used to define if folding report must bu used. Default is false.
 
-### xspecXQueryCompiler
+### coverage
 
-Path to `compiler/generate-query-tests.xsl`. This parameter is only available for developement purposes, and should never be overriden.
-
-### xspecXslCompiler
-
-Path to compiler/generate-xspec-tests.xsl XSpec implementation file. This parameter is only available for developement purposes, and should never be overriden.
+Boolean value indicating if coverage reporting should be computed. It requires Saxon-EE, and is only available on XSLT unit tests. Schematron and XQuery have no coverage.
 
 ## Complete documentation
 
@@ -175,4 +135,3 @@ To see complete documentation, juste type
 
     mvn -DgroupId=io.xspec.maven -DartifactId=xspec-maven-plugin -Ddetail=true ↲
         -Dgoal=run-xspec help:describe
-
